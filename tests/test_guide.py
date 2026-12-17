@@ -244,7 +244,7 @@ class GuideTests(unittest.TestCase):
         self.assertEqual(self.backend.count("unlock"), 0)
 
     def test_unsafe_interrupted_actions_are_never_replayed_on_resume(self):
-        phases = ("unlock", "unlock_reboot", "patch", "stock_stage", "stock_boot", "root_stage", "root_boot",
+        phases = ("unlock", "unlock_reboot", "stock_stage", "stock_boot", "root_stage", "root_boot",
                   "install", "install_reboot", "cleanup", "updates")
         for phase in phases:
             with self.subTest(phase=phase):
@@ -261,6 +261,23 @@ class GuideTests(unittest.TestCase):
                     resumed.run()
                 self.assertEqual(backend.calls, before)
                 self.assertEqual(backend.count(phase), 1)
+
+    def test_interrupted_patch_is_repeated_on_resume(self):
+        # The patch step only works in a fresh /data/local/tmp folder and writes no
+        # firmware, so an interrupted patch runs again instead of stopping the guide.
+        self.backend.failures["patch"] = o.Stop("simulated uncertain completion")
+        path = self.work / "patch-repeat.json"
+        guide = g.Guide(path, g.initial_state(self.record, self.connection_file), self.backend, self.ui)
+        with self.assertRaises(o.Stop):
+            guide.run()
+        self.assertEqual(self.backend.count("patch"), 1)
+        self.backend.failures.clear()
+        resumed = g.Guide(path, g.load_state(path, self.record), self.backend, self.ui)
+        try:
+            resumed.run()
+        except o.Stop:
+            pass
+        self.assertEqual(self.backend.count("patch"), 2)
 
     def test_result_saved_before_progress_interruption_is_adopted_without_replay(self):
         original = self.guide.finish_action

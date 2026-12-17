@@ -20,3 +20,6 @@ AGENTS.md
 *.elf
 adbkey*
 onn26_binding.h
+
+# Ship the bundled Magisk modules despite the *.zip rule above
+!modules/*.zip

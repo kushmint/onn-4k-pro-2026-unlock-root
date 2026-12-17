@@ -236,6 +236,43 @@ prompt. The guide waits for Enter before the first check and each permission
 retry. You can also type `q`, rerun `python3 onn2026.py`, and select the same onn
 to resume verification. An existing grant can pass without another TV prompt.
 
+## Modules and players are installed at the end
+
+Once root is verified, the guide offers two optional extras before it finishes:
+
+1. **FEL player apps.** Special builds of **VLC** and **Kodi** with Dolby Vision FEL playback
+   ([ONN4k-FEL-Players v2026.12.16](https://github.com/kushmint/ONN4k-FEL-Players/releases/tag/v2026.12.16)).
+   They are downloaded, checked against a pinned hash and installed alongside any stock VLC/Kodi.
+2. **Magisk modules** bundled in `modules/`. Pick all of them or just the ones you want; the onn
+   restarts to load them.
+   - **Dolby Vision FEL** ([ONN4k-Dolby-Vision-FEL](https://github.com/kushmint/ONN4k-Dolby-Vision-FEL)),
+     bundled version **2026.12.07.2**
+   - **Lossless audio passthrough**, TrueHD/Atmos and DTS-HD MA
+     ([ONN4k-Lossless-Audio](https://github.com/kushmint/ONN4k-Lossless-Audio)), bundled version **v2.3**
+     (7.1 DTS-HD MA and DTS:X now bitstream in ExoPlayer apps such as Nuvio and Just Player)
+   - **Syncler DV FEL** ([ONN4k-SynclerPatchModule](https://github.com/kushmint/ONN4k-SynclerPatchModule))
+   - **Nuvio DV FEL** ([ONN4k-NuvioPatchModule](https://github.com/kushmint/ONN4k-NuvioPatchModule)). In Nuvio, set
+     *Dolby Vision Handling* to *Off (native)*.
+   - **Stremio DV FEL** ([ONN4k-StremioPatchModule](https://github.com/kushmint/ONN4k-StremioPatchModule))
+
+   The Syncler, Nuvio and Stremio modules play Dolby Vision FEL in each app's built-in player. They need **Zygisk**
+   turned on in Magisk's settings and the Dolby Vision FEL module installed.
+
+Both are optional. Press Enter to skip, and install them any time later:
+
+```sh
+python3 onn2026.py install-apps                    # VLC and Kodi FEL players
+python3 onn2026.py install-modules --reboot        # every module in modules/
+python3 onn2026.py install-modules --module modules/onn-lossless-passthrough-v2.3.zip
+```
+
+Modules only add files under `/data/adb/modules` and never touch firmware. If a module causes
+trouble, boot Magisk safe mode by holding the remote's Back button or a direction button during
+start-up.
+
+**Already rooted?** `git pull`, then run `python3 onn2026.py install-modules --reboot`. It installs
+every module in `modules/` over the installed ones. The Dolby Vision FEL module keeps its settings.
+
 ## Leaving and returning
 
 Type **q** at a prompt to leave. To return, run `python3 onn2026.py` again and

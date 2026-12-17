@@ -26,7 +26,7 @@ IDENTITY = FIELDS
 UNLOCKED = {"ro.boot.flash.locked": "0", "ro.boot.vbmeta.device_state": "unlocked",
             "ro.boot.verifiedbootstate": "orange"}
 MODIFYING_COMMANDS = {"fetch-inputs", "unlock", "prepare-root", "build-dsu", "stage-dsu", "boot-dsu",
-                      "install-root", "cleanup-root", "disable-updates", "enable-updates"}
+                      "install-root", "cleanup-root", "install-modules", "install-apps", "disable-updates", "enable-updates"}
 
 
 @contextmanager
@@ -395,9 +395,8 @@ ROW_OTA_NOTE = (
     "Note: your onn is the Canada/ROW variant (jarvis2_row). "
     "The US firmware OTA is used here because both models share the same "
     "S905X5M hardware and GKI ramdisk — the init_boot image is fully compatible. "
-    "The DSU system image from the US OTA should also boot on ROW hardware, "
-    "but this has not yet been hardware-verified on a ROW unit. "
-    "If the DSU boot step fails, use the fastboot alternative: "
+    "The DSU system image from the US OTA has been confirmed to boot on ROW hardware. "
+    "If the DSU boot step ever fails, use the fastboot alternative (also confirmed to work): "
     "adb reboot fastboot, then fastboot flash init_boot_a <magisk-patched-init_boot.img>."
 )
 
