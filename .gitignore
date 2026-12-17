@@ -23,3 +23,7 @@ onn26_binding.h
 
 # Ship the bundled Magisk modules despite the *.zip rule above
 !modules/*.zip
+
+# Local assistant notes: never published
+CLAUDE.md
+.claude/

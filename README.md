@@ -5,6 +5,15 @@
 > **This fork adds Canada/ROW (`jarvis2_row`) support** with full network-only DSU root — no USB cable required. See the [Canada/ROW section](#canadarow-variant-jarvis2_row) below.
 > Original work by [openensemble](https://github.com/openensemble/onn-4k-pro-2026-unlock-root) — full credit to them for discovering the AVB TA unlock method and building the guided installer. This fork extends it.
 
+> **New: the guide now installs your modules and players at the end.** Once root is verified it offers the
+> **VLC and Kodi FEL players** plus the bundled Magisk modules: **Dolby Vision FEL**, **Lossless Audio**
+> passthrough, and the **Syncler, Nuvio and Stremio DV FEL** modules. Pick all of them, some, or none.
+> Already rooted? `git pull` and run `python3 onn2026.py install-modules --reboot`.
+> See [Modules and players](#modules-and-players-are-installed-at-the-end).
+>
+> **On Windows?** Use the [Windows port](https://github.com/kushmint/onn-4k-pro-2026-unlock-root-windows):
+> an extract-and-run zip with the same guide, modules and players.
+
 ---
 
 [**Project website — compatibility, setup and measured results**](https://kushmint.github.io/onn-4k-pro-2026-unlock-root/)
@@ -18,7 +27,8 @@
 A guided, network-only unlock and root installer for the **2026 onn 4K Pro
 (`jarvis2`)**. Run `python3 onn2026.py` and follow the instructions in the terminal.
 The guide runs the commands and restarts, keeps track of the files, looks for the
-same onn after IP changes, verifies permanent root, and turns off automatic system updates.
+same onn after IP changes, verifies permanent root, and turns off automatic system updates. At the end it can install
+the Dolby Vision FEL players and the bundled Magisk modules for you.
 A USB data cable or USB drive is not required.
 
 **Measured result, November 10, 2026:** persistent unlock and permanent
@@ -93,7 +103,7 @@ A stock backup does not guarantee recovery. Read the [recovery details](docs/REC
 
 ## Canada/ROW variant (`jarvis2_row`)
 
-**Hardware verified on:** JCA2627000951, URO3.260203.009.A2 / 15016191, bootloader 01.01.260304.134947, November 15, 2026.
+**Hardware verified on:** a Canadian JCA unit, URO3.260203.009.A2 / 15016191, bootloader 01.01.260304.134947, November 15, 2026.
 
 The Canadian/international onn 4K Pro ships with a `jarvis2_row` firmware variant. It uses
 identical hardware to the US model — same Amlogic S905X5M SoC, same partition layout, same
@@ -209,7 +219,8 @@ unzip -q /tmp/ndk28.zip -d ~/android-ndk
 
 The guide looks in the usual SDK locations and asks for its folder if it cannot
 find it (`--ndk ~/android-ndk/android-ndk-r28c`). It checks the tools before
-unlocking. The first matching firmware download is about 911 MB.
+unlocking. The first matching firmware download is about 911 MB. The optional FEL
+players download another 60–75 MB each at the end.
 
 ## Start the guided walkthrough
 
@@ -246,17 +257,22 @@ Once root is verified, the guide offers two optional extras before it finishes:
 2. **Magisk modules** bundled in `modules/`. Pick all of them or just the ones you want; the onn
    restarts to load them.
    - **Dolby Vision FEL** ([ONN4k-Dolby-Vision-FEL](https://github.com/kushmint/ONN4k-Dolby-Vision-FEL)),
-     bundled version **2026.12.07.2**
+     bundled version **2026.12.07.2** (older Dolby Vision TVs recognised, Dolby Vision kept on after the TV wakes,
+     *Stock DV* check with a one-press fix, *Save bug report*, and a settings app whose *Apply* works on new installs)
    - **Lossless audio passthrough**, TrueHD/Atmos and DTS-HD MA
      ([ONN4k-Lossless-Audio](https://github.com/kushmint/ONN4k-Lossless-Audio)), bundled version **v2.3**
      (7.1 DTS-HD MA and DTS:X now bitstream in ExoPlayer apps such as Nuvio and Just Player)
-   - **Syncler DV FEL** ([ONN4k-SynclerPatchModule](https://github.com/kushmint/ONN4k-SynclerPatchModule))
-   - **Nuvio DV FEL** ([ONN4k-NuvioPatchModule](https://github.com/kushmint/ONN4k-NuvioPatchModule)). In Nuvio, set
+   - **Syncler DV FEL** ([ONN4k-SynclerPatchModule](https://github.com/kushmint/ONN4k-SynclerPatchModule)),
+     bundled version **2026.11.26.2**
+   - **Nuvio DV FEL** ([ONN4k-NuvioPatchModule](https://github.com/kushmint/ONN4k-NuvioPatchModule)),
+     bundled version **2026.12.15.1**. In Nuvio, set
      *Dolby Vision Handling* to *Off (native)*.
-   - **Stremio DV FEL** ([ONN4k-StremioPatchModule](https://github.com/kushmint/ONN4k-StremioPatchModule))
+   - **Stremio DV FEL** ([ONN4k-StremioPatchModule](https://github.com/kushmint/ONN4k-StremioPatchModule)),
+     bundled version **2026.12.15.1**
 
    The Syncler, Nuvio and Stremio modules play Dolby Vision FEL in each app's built-in player. They need **Zygisk**
-   turned on in Magisk's settings and the Dolby Vision FEL module installed.
+   turned on in Magisk's settings and the Dolby Vision FEL module installed. To turn Zygisk on, open the
+   Magisk app > Settings (gear icon) > switch on **Zygisk**, then restart the onn.
 
 Both are optional. Press Enter to skip, and install them any time later:
 
@@ -266,12 +282,17 @@ python3 onn2026.py install-modules --reboot        # every module in modules/
 python3 onn2026.py install-modules --module modules/onn-lossless-passthrough-v2.3.zip
 ```
 
+These use the onn the guide saved. With more than one saved onn, add
+`--connection <file>` (the command lists them). For an onn the guide never saw, run
+`adb connect <onn IP>` and add `--target <onn IP>:5555`.
+
 Modules only add files under `/data/adb/modules` and never touch firmware. If a module causes
 trouble, boot Magisk safe mode by holding the remote's Back button or a direction button during
 start-up.
 
 **Already rooted?** `git pull`, then run `python3 onn2026.py install-modules --reboot`. It installs
 every module in `modules/` over the installed ones. The Dolby Vision FEL module keeps its settings.
+You can also flash any single module zip from its release page in the Magisk app.
 
 ## Leaving and returning
 
@@ -389,7 +410,7 @@ Example with all common options:
 ```sh
 python3 onn2026.py \
   --adb /usr/bin/adb \
-  --target 192.168.2.142:5555 \
+  --target 192.168.1.50:5555 \
   --work ~/onn-root-work \
   guide \
   --ndk ~/android-ndk/android-ndk-r28c
@@ -472,7 +493,7 @@ The packaged permanent-root verifier was also run on that unit.
 **Canada/ROW jarvis2_row (this fork):** AVB TA unlock, full network-only DSU root path
 (stock DSU boot + return, root DSU boot + Magisk install + flash + readback + cleanup),
 Magisk 30.7 permanent root, Widevine L1 preservation, SELinux Enforcing, and OTA update
-blocking were all verified on hardware (JCA2627000951, slot A, November 15, 2026).
+blocking were all verified on hardware (a Canadian JCA unit, slot A, November 15, 2026).
 The complete DSU lifecycle was tested: OTA download, DSU image build, stock rehearsal
 boot, root installation boot, init_boot flash with readback verification, DSU removal,
 and upload cleanup. Fastboot flash of Magisk-patched US init_boot was also independently
@@ -494,6 +515,30 @@ responses. See the
 
 Passing the tests does not guarantee bug-free behavior or recovery from a failed
 installation. See the [recovery limitations](docs/RECOVERY.md).
+
+## Changelog
+
+### 2026-12-16
+
+- **Added: modules and players at the end of the guide.** Once root is verified, the guide offers
+  the VLC and Kodi FEL players
+  ([ONN4k-FEL-Players v2026.12.16](https://github.com/kushmint/ONN4k-FEL-Players/releases/tag/v2026.12.16),
+  with the frame-cadence fix), then the bundled Magisk modules:
+  Dolby Vision FEL 2026.12.07.2, Lossless Audio v2.3, and the Syncler (2026.11.26.2),
+  Nuvio and Stremio (2026.12.15.1) DV FEL modules. Same as the Windows port.
+- **Added: `install-modules` and `install-apps` commands** for onns that are already rooted. They
+  use the onn the guide saved, so no extra options are needed with one onn.
+- **Lossless Audio v2.3:** 7.1 DTS-HD MA and DTS:X now bitstream in ExoPlayer apps (Nuvio,
+  Just Player and others) instead of being decoded to 7.1 PCM.
+- **Clearer guide steps** for Android Recovery (use the button on top of the onn when the remote
+  does not work), the second temporary boot (stop at the Google sign-in screen), and Magisk's
+  *Superuser access* setting (*Apps and ADB*), which the root check and module install need.
+- **Fixed:** an interrupted Magisk patch step now runs again on resume instead of stopping the
+  guide. It works in a fresh temporary folder and writes no firmware.
+- **Canada/ROW:** the US-OTA temporary boot is now confirmed on ROW hardware.
+- Tested on a rooted Canadian unit: upgrading modules over older versions, a clean install of all
+  five modules and both players from the guide's final screens, single-item installs, and launch
+  checks of Kodi, VLC, Nuvio, Stremio and Syncler with the FEL library.
 
 ## Credits
 

@@ -262,7 +262,7 @@ def offer_modules(backend, ui, record):
                 "\n\nInstall all, or just the ones you want (for example only audio, or only Dolby Vision).\n"
                 "These only add files under /data/adb/modules; they do not touch firmware. A bad module\n"
                 "can be disabled by booting Magisk safe mode (hold the remote's Back or a direction button\n"
-                "during start-up). You can also install any time later with:  python3 onn2026.py install-modules")
+                "during start-up). You can also install any time later with:  python3 onn2026.py install-modules --reboot")
         answer = ui.ask("Enter the number(s) to install (e.g. 1  or  1 2), A for all, or just Enter to skip: ").strip().lower()
         if answer == "":
             ui.say("Skipped. Install any later with:  python3 onn2026.py install-modules "
@@ -292,7 +292,11 @@ def offer_modules(backend, ui, record):
             report = flow.install_modules(context.device, SimpleNamespace(module=selected, reboot=True))
     except RootAccessUnavailable as error:
         ui.page("Grant Shell access, then install modules", str(error) +
-                "\n\nAfter granting it, run:  python3 onn2026.py install-modules")
+                "\n\nAfter granting it, run:  python3 onn2026.py install-modules --reboot")
+        return
+    except (o.Stop, OSError, ValueError, subprocess.SubprocessError) as error:
+        ui.page("Module install did not finish", str(error) +
+                "\n\nYour root is unaffected. Try again later with:  python3 onn2026.py install-modules --reboot")
         return
     ui.page("Modules installed",
             "Installed " + str(report["count"]) + " module(s):\n"
