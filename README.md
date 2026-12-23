@@ -252,7 +252,7 @@ to resume verification. An existing grant can pass without another TV prompt.
 Once root is verified, the guide offers two optional extras before it finishes:
 
 1. **FEL player apps.** Special builds of **VLC** and **Kodi** with Dolby Vision FEL playback
-   ([ONN4k-FEL-Players v2026.12.16](https://github.com/kushmint/ONN4k-FEL-Players/releases/tag/v2026.12.16)).
+   ([ONN4k-FEL-Players v2026.12.23](https://github.com/kushmint/ONN4k-FEL-Players/releases/tag/v2026.12.23)).
    They are downloaded, checked against a pinned hash and installed alongside any stock VLC/Kodi.
 2. **Magisk modules** bundled in `modules/`. Pick all of them or just the ones you want; the onn
    restarts to load them.
@@ -520,6 +520,11 @@ installation. See the [recovery limitations](docs/RECOVERY.md).
 
 ### 2026-12-23
 
+- **Updated: FEL players** (VLC and Kodi) v2026.12.16 → v2026.12.23
+  ([release](https://github.com/kushmint/ONN4k-FEL-Players/releases/tag/v2026.12.23)): Kodi showed no picture for
+  Dolby Vision profile 7 films on some setups when FEL was not available, for example with the module's
+  output set to *Off*. Already rooted? Run `install-apps` again, or install the APKs over
+  the old ones. Your settings are kept.
 - **Updated: Dolby Vision FEL module 2026.12.07.2 → 2026.12.23.1**
   ([release](https://github.com/kushmint/ONN4k-Dolby-Vision-FEL/releases/tag/v2026.12.23.1)): fixes green
   flashes and hitching in FEL videos at 60 Hz, a black screen after leaving a player, and a green picture
